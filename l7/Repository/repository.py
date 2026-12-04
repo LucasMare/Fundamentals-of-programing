@@ -42,6 +42,13 @@ class Repository:
         Validation.validate_id_uniqueness(element, self, "This person is already attending this event!")
         self.items_by_id()[element.id()] = element
 
+    def modify(self):
+        """
+        Placeholder function for the modification of an object
+        :return:
+        """
+        pass
+
     def delete(self, object_id:str):
         """
         Method that deletes the object with a given id
@@ -90,8 +97,8 @@ class FileRepository(Repository):
                         element = Person(person_id, name, address)
                     else:
                         event_id, date, time, description = fields
-                        date_format = "%d/%m/%Y"
-                        time_format = "%H:%M"
+                        date_format = "%Y-%m-%d"
+                        time_format = "%H:%M:%S"
                         element = Event(event_id, datetime.strptime(date, date_format).date(), datetime.strptime(time, time_format).time(), description)
                     super().add(element)
         except IOError as e:
@@ -126,6 +133,13 @@ class FileRepository(Repository):
         :return:
         """
         super().delete(object_id)
+        self.__write_to_file()
+
+    def modify(self):
+        """
+        Function for updating an object rewritten for file storage
+        :return:
+        """
         self.__write_to_file()
 
 

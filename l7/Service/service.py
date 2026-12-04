@@ -1,6 +1,8 @@
 from Domain.domain import Person, Event, Attendance
 from datetime import date, time, datetime
 import random
+
+from Repository.repository import Repository
 from validate import Validation, ValidationError
 
 
@@ -9,7 +11,7 @@ class Service:
     Class for the service of the person and event lists
     """
     def __init__ (self, repository):
-        self.__repo = repository
+        self.__repo : Repository = repository
 
     @property
     def repo(self):
@@ -104,8 +106,7 @@ class PeopleService(Service):
     """
     Class with methods specific to the person list
     """
-    @staticmethod
-    def modify_person(modified_person:Person, new_name = None, new_address = None):
+    def modify_person(self, modified_person:Person, new_name = None, new_address = None):
         """
         Method for modifying a given person
         """
@@ -113,6 +114,7 @@ class PeopleService(Service):
             modified_person.set_name(new_name)
         if new_address is not None:
             modified_person.set_address(new_address)
+        self.repo.modify()
 
     def generate_rand_person(self):
         valid_names = [
@@ -132,8 +134,7 @@ class EventService(Service):
     """
     Class with methods specific for the event list
     """
-    @staticmethod
-    def modify_event(modified_event: Event, new_date:date | None = None, new_time:time | None = None, new_description = None):
+    def modify_event(self, modified_event: Event, new_date:date | None = None, new_time:time | None = None, new_description = None):
         """
         Method for modifying a given person
         """
@@ -143,6 +144,7 @@ class EventService(Service):
             modified_event.set_time(new_time)
         if new_description is not None:
             modified_event.set_description(new_description)
+        self.repo.modify()
 
     @staticmethod
     def generate_random_date(lower = 2000) -> date:

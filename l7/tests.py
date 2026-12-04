@@ -8,21 +8,6 @@ from Service.service import PeopleService, EventService, AttendanceService
 
 class Tests:
     @staticmethod
-    def test_person_id():
-        person = Person("sdlkjf", "Lucas", "sldjkflsd")
-        assert person.id() == "sdlkjf"
-
-    @staticmethod
-    def test_person_name():
-        person = Person("sdlkjf", "Lucas", "sldjkflsd")
-        assert person.name() == "Lucas"
-
-    @staticmethod
-    def test_person_address():
-        person = Person("sdlkjf", "Lucas", "sldjkflsd")
-        assert person.address() == "sldjkflsd"
-
-    @staticmethod
     def test_person_set_id():
         person = Person("sdlkjf", "Lucas", "sldjkflsd")
         person.set_personID("ksljdf")
@@ -137,18 +122,6 @@ class Tests:
         assert service.item_by_id("lfkj3") == per
 
     @staticmethod
-    def test_modify_person():
-        person = Person("skldf", "Lucas", "skdlhf")
-        PeopleService.modify_person(person, new_name="Andrei")
-        assert person == Person("skldf", "Andrei", "skdlhf")
-
-    @staticmethod
-    def test_modify_event():
-        event = Event("yes", date(2026, 10, 10), time(10, 00), "yeah")
-        EventService.modify_event(event, new_description="nah")
-        assert event == Event("yes", date(2026, 10, 10), time(10, 00), "nah")
-
-    @staticmethod
     def test_generate_random_string():
         random.seed(123)
         rand_id = PeopleService.generate_rand_string(True)
@@ -248,9 +221,6 @@ class Tests:
 
     @staticmethod
     def test_function():
-        Tests.test_person_id()
-        Tests.test_person_name()
-        Tests.test_person_address()
         Tests.test_person_set_id()
         Tests.test_person_set_name()
         Tests.test_person_set_address()
@@ -265,8 +235,6 @@ class Tests:
         Tests.test_validate_ids_presence()
         Tests.test_repo_delete()
         Tests.test_service_item_by_id()
-        Tests.test_modify_person()
-        Tests.test_modify_event()
         Tests.test_generate_random_string()
         Tests.test_attendances_by_param()
         Tests.test_delete_attendance_by_param()

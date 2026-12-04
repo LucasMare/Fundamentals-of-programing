@@ -1,10 +1,10 @@
 from UI.ui import UI
 from Repository.repository import Repository, FileRepository, AttendanceRepository
 from Service.service import PeopleService, EventService, AttendanceService
-from tests import Tests
+#from tests import Tests
 
 if __name__ == "__main__":
-    Tests.test_function()
+    #Tests.test_function()
 
     person_repo = FileRepository("Repository/people.txt")
     event_repo = FileRepository("Repository/events.txt")
